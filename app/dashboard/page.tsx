@@ -13,9 +13,10 @@ export default async function DashboardPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const { data: profileData, error: profileError } = await supabase.from("users").select("id,email,role").eq("id", user.id).single();
+  const { data: profileData, error: profileError } = await supabase.from("users").select("id,email,role,full_name,onboarding_completed_at").eq("id", user.id).single();
   if (profileError) throw new Error(`Could not load your profile: ${profileError.message}`);
   const profile = profileData as Profile;
+  if (!profile.onboarding_completed_at) redirect("/onboarding");
   const { data: projectData, error: projectError } = await supabase.from("projects").select("*").order("created_at", { ascending: false });
   if (projectError) throw new Error(`Could not load projects: ${projectError.message}`);
   const projects = (projectData ?? []) as Project[];

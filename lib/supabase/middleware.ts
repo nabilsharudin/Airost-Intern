@@ -14,7 +14,7 @@ export async function updateSession(request: NextRequest) {
   });
   const { data: { user } } = await supabase.auth.getUser();
   const path = request.nextUrl.pathname;
-  if (!user && path.startsWith("/dashboard")) return NextResponse.redirect(new URL("/login", request.url));
+  if (!user && (path.startsWith("/dashboard") || path.startsWith("/onboarding"))) return NextResponse.redirect(new URL("/login", request.url));
   if (user && (path === "/login" || path === "/signup")) return NextResponse.redirect(new URL("/dashboard", request.url));
   return response;
 }
