@@ -34,7 +34,7 @@ export function ClaimsTracker({ expenses }: { expenses: Expense[] }) {
 
   return <section className="mt-8">
     <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-      <div><h2 className="font-black">Claims tracker</h2><p className="mt-0.5 text-xs text-slate-500">See who claimed, how much, and where each request stands.</p></div>
+      <div><h2 className="font-black">Claims tracker</h2><p className="mt-0.5 text-xs text-slate-500">Active budgets only. See who claimed, how much, and where each request stands.</p></div>
       <span className="text-xs text-slate-400">Latest {recent.length} of {expenses.length}</span>
     </div>
     <div className="card overflow-hidden">
@@ -51,7 +51,7 @@ export function ClaimsTracker({ expenses }: { expenses: Expense[] }) {
             <tbody className="divide-y divide-slate-100">{recent.map(expense => <tr key={expense.id} className="group hover:bg-slate-50/70"><td className="px-4 py-3"><div className="flex items-center gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-emerald-50 text-[11px] font-black text-emerald-800">{initials(expense)}</span><div className="min-w-0"><p className="max-w-44 truncate font-bold">{claimantName(expense)}</p>{expense.users?.full_name && <p className="max-w-44 truncate text-xs text-slate-500">{expense.users.email}</p>}</div></div></td><td className="max-w-56 px-4 py-3"><p className="truncate font-medium text-slate-700">{expense.description}</p></td><td className="px-4 py-3 text-slate-600">{expense.projects?.name || "Project"}</td><td className="whitespace-nowrap px-4 py-3 text-slate-500">{formatDate(expense.submitted_at)}</td><td className="whitespace-nowrap px-4 py-3 text-right font-black">{formatCurrency(expense.amount)}</td><td className="px-4 py-3"><span className={`rounded-full px-2.5 py-1 text-xs font-bold capitalize ${statusStyles[expense.status]}`}>{expense.status}</span></td><td className="px-3 py-3"><Link href={`/dashboard/projects/${expense.project_id}`} aria-label={`Open ${expense.projects?.name || "project"}`} className="grid size-8 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-emerald-50 hover:text-emerald-800 focus-visible:bg-emerald-50 focus-visible:text-emerald-800"><ArrowUpRight aria-hidden="true" size={16} /></Link></td></tr>)}</tbody>
           </table>
         </div>
-      </> : <div className="px-6 py-12 text-center"><span className="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-100 text-slate-500"><ReceiptText size={20} /></span><h3 className="mt-3 font-black">No claims yet</h3><p className="mt-1 text-sm text-slate-500">Member expense claims will appear here.</p></div>}
+      </> : <div className="px-6 py-12 text-center"><span className="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-100 text-slate-500"><ReceiptText size={20} /></span><h3 className="mt-3 font-black">No active claims</h3><p className="mt-1 text-sm text-slate-500">Claims from active budgets will appear here.</p></div>}
     </div>
   </section>;
 }
