@@ -6,9 +6,9 @@ import type { Expense, Project, Role } from "@/lib/types";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
 const initialProjects: Project[] = [
-  { id: "orientation", name: "Orientation Week", allocated_budget: 5000, current_spent: 1840.5, created_at: new Date().toISOString() },
-  { id: "outreach", name: "Community Outreach", allocated_budget: 2500, current_spent: 1725, created_at: new Date().toISOString() },
-  { id: "dinner", name: "Annual Society Dinner", allocated_budget: 8000, current_spent: 2160, created_at: new Date().toISOString() },
+  { id: "orientation", name: "Orientation Week", allocated_budget: 5000, current_spent: 1840.5, created_at: new Date().toISOString(), archived_at: null, archived_by: null },
+  { id: "outreach", name: "Community Outreach", allocated_budget: 2500, current_spent: 1725, created_at: new Date().toISOString(), archived_at: null, archived_by: null },
+  { id: "dinner", name: "Annual Society Dinner", allocated_budget: 8000, current_spent: 2160, created_at: new Date().toISOString(), archived_at: null, archived_by: null },
 ];
 const initialExpenses: Expense[] = [
   { id: "e1", project_id: "orientation", user_id: "member", amount: 286.4, description: "Printing orientation flyers and welcome packs", receipt_url: "demo-receipt.jpg", status: "pending", submitted_at: new Date().toISOString(), projects: { name: "Orientation Week" }, users: { email: "amira@university.edu" } },
