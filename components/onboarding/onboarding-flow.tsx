@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BadgeCheck, ChartNoAxesCombined, Check, LoaderCircle, ReceiptText, ShieldCheck, UserRound, WalletCards } from "lucide-react";
+import { BadgeCheck, ChartNoAxesCombined, Check, Layers3, LoaderCircle, ReceiptText, ShieldCheck, UserRound, UsersRound, WalletCards } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Alert } from "@/components/ui/alert";
 import { createClient } from "@/lib/supabase/supabaseClient";
@@ -21,6 +21,11 @@ const roleGuides = {
     [ReceiptText, "Review every receipt", "Compare each request with its supporting document."],
     [ShieldCheck, "Keep totals trustworthy", "Approvals update project spending automatically."],
   ],
+  admin: [
+    [Layers3, "Work across both views", "Move between member and treasurer tools without changing your role."],
+    [UsersRound, "Manage society access", "See every user and assign member or treasurer responsibilities."],
+    [ShieldCheck, "Protect admin access", "Admin roles remain SQL-only and cannot be delegated from the app."],
+  ],
 } as const;
 
 export function OnboardingFlow({ profile }: { profile: Profile }) {
@@ -30,6 +35,7 @@ export function OnboardingFlow({ profile }: { profile: Profile }) {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const guide = roleGuides[profile.role];
+  const roleArticle = profile.role === "admin" ? "an" : "a";
 
   function continueFromProfile(event: React.FormEvent) {
     event.preventDefault();
@@ -72,7 +78,7 @@ export function OnboardingFlow({ profile }: { profile: Profile }) {
           <p className="mt-5 max-w-md text-base leading-7 text-emerald-50/75">ClubLedger keeps the handoff simple: members submit the evidence, treasurers protect the budget, and everyone sees what happened.</p>
         </div>
         <div className="relative flex items-center gap-3 border-t border-white/15 pt-5">
-          <span className="grid size-10 place-items-center rounded-full bg-white/10 text-emerald-200">{profile.role === "treasurer" ? <ShieldCheck size={19} /> : <UserRound size={19} />}</span>
+          <span className="grid size-10 place-items-center rounded-full bg-white/10 text-emerald-200">{profile.role === "member" ? <UserRound size={19} /> : <ShieldCheck size={19} />}</span>
           <div><p className="text-sm font-bold capitalize">{profile.role} account</p><p className="text-sm text-emerald-50/60">{profile.email}</p></div>
         </div>
       </div>
@@ -108,7 +114,7 @@ export function OnboardingFlow({ profile }: { profile: Profile }) {
         {step === 2 && <div>
           <span className="grid size-12 place-items-center rounded-2xl bg-emerald-100 text-emerald-800"><BadgeCheck aria-hidden="true" /></span>
           <h2 className="mt-6 text-3xl font-black tracking-[-.025em] sm:text-4xl">You are ready, {fullName.split(/\s+/)[0]}.</h2>
-          <p className="mt-4 text-base leading-7 text-slate-600">Here is the path you will use most often as a {profile.role}.</p>
+          <p className="mt-4 text-base leading-7 text-slate-600">Here is the path you will use most often as {roleArticle} {profile.role}.</p>
           <div className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">
             {guide.map(([Icon, title, description]) => <div key={title} className="flex gap-4 py-5"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700"><Icon aria-hidden="true" size={19} /></span><div><h3 className="text-base font-black">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{description}</p></div></div>)}
           </div>

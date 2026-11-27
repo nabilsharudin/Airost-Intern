@@ -1,4 +1,4 @@
-export type Role = "member" | "treasurer";
+export type Role = "member" | "treasurer" | "admin";
 export type ExpenseStatus = "pending" | "approved" | "rejected";
 export interface Profile {
   id: string;
