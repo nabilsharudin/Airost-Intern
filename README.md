@@ -45,3 +45,21 @@ supabase/migrations/         Versioned PostgreSQL + RLS changes
 ```
 
 Receipt objects remain private. The UI stores only the object path in `expenses.receipt_url` and produces short-lived signed URLs for authorized viewers.
+
+
+## Member Experience Evidence
+The following screenshots document the sign-in and registration, first-login onboarding, the Member dashboard, and profile management. The visual evidence for the latest Member-facing update.
+### Figure 1. Member sign-in page
+![Member sign-in page](MemberOnboarding/figure-1-sign-in.png)
+### Figure 2. New member account registration page
+![New member account registration page](MemberOnboarding/figure-2-registration.png)
+### Figure 3. Member credentials entered before sign-in
+![Member credentials entered before sign-in](MemberOnboarding/figure-3-credentials.png)
+### Figure 4. First-login onboarding, step 1 of 3
+![First-login onboarding, step 1 of 3](MemberOnboarding/figure-4-onboarding-step-1.png)
+### Figure 5. First-login onboarding, profile-name step
+![First-login onboarding, profile-name step](MemberOnboarding/figure-5-onboarding-step-2.png)
+### Figure 6. Member dashboard showing the empty project and expense states
+![Member dashboard showing the empty project and expense states](MemberOnboarding/figure-6-member-dashboard.png)
+### Figure 7. Member profile page showing editable name and managed workspace role
+![Member profile page showing editable name and managed workspace role](MemberOnboarding/figure-7-profile.png)
