@@ -23,10 +23,11 @@ export default async function DashboardPage() {
   const projects = (projectData ?? []) as Project[];
   let content: React.ReactNode;
   if (profile.role === "treasurer" || profile.role === "admin") {
-    const { data, error } = await supabase.from("expenses").select("*, projects(name), users(email)").eq("status", "pending").order("submitted_at", { ascending: true });
-    if (error) throw new Error(`Could not load pending requests: ${error.message}`);
+    const { data, error } = await supabase.from("expenses").select("*, projects(name), users(email,full_name)").order("submitted_at", { ascending: false });
+    if (error) throw new Error(`Could not load claims: ${error.message}`);
     const expenses = (data ?? []) as unknown as Expense[];
-    const withReceipts = await Promise.all(expenses.map(async expense => {
+    const pendingExpenses = expenses.filter(expense => expense.status === "pending").sort((a, b) => new Date(a.submitted_at).getTime() - new Date(b.submitted_at).getTime());
+    const withReceipts = await Promise.all(pendingExpenses.map(async expense => {
       if (!expense.receipt_url) return { ...expense, signedReceiptUrl: null };
       const { data: signed } = await supabase.storage.from("receipts").createSignedUrl(expense.receipt_url, 3600);
       return { ...expense, signedReceiptUrl: signed?.signedUrl ?? null };
@@ -38,9 +39,9 @@ export default async function DashboardPage() {
       ]);
       if (ownExpenseError) throw new Error(`Could not load your expenses: ${ownExpenseError.message}`);
       if (userError) throw new Error(`Could not load users: ${userError.message}`);
-      content = <AdminDashboard profile={profile} projects={projects} memberExpenses={(ownExpenseData ?? []) as unknown as Expense[]} pendingExpenses={withReceipts} users={(userData ?? []) as Profile[]} />;
+      content = <AdminDashboard profile={profile} projects={projects} memberExpenses={(ownExpenseData ?? []) as unknown as Expense[]} pendingExpenses={withReceipts} expenses={expenses} users={(userData ?? []) as Profile[]} />;
     } else {
-      content = <TreasurerDashboard projects={projects} pendingExpenses={withReceipts} />;
+      content = <TreasurerDashboard projects={projects} pendingExpenses={withReceipts} expenses={expenses} />;
     }
   } else {
     const { data, error } = await supabase.from("expenses").select("*, projects(name)").eq("user_id", user.id).order("submitted_at", { ascending: false }).limit(8);

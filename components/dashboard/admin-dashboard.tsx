@@ -15,11 +15,12 @@ const views = [
   { id: "users", label: "Users", Icon: UsersRound },
 ] as const;
 
-export function AdminDashboard({ profile, projects, memberExpenses, pendingExpenses, users }: {
+export function AdminDashboard({ profile, projects, memberExpenses, pendingExpenses, expenses, users }: {
   profile: Profile;
   projects: Project[];
   memberExpenses: Expense[];
   pendingExpenses: Expense[];
+  expenses: Expense[];
   users: Profile[];
 }) {
   const [view, setView] = useState<AdminView>("treasurer");
@@ -36,7 +37,7 @@ export function AdminDashboard({ profile, projects, memberExpenses, pendingExpen
       </section>
     </div>
 
-    {view === "treasurer" && <TreasurerDashboard projects={projects} pendingExpenses={pendingExpenses} />}
+    {view === "treasurer" && <TreasurerDashboard projects={projects} pendingExpenses={pendingExpenses} expenses={expenses} />}
     {view === "member" && <MemberDashboard profile={profile} projects={projects} expenses={memberExpenses} />}
     {view === "users" && <UserRoleManager users={users} />}
   </>;
