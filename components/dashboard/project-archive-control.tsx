@@ -42,7 +42,7 @@ export function ProjectArchiveControl({ project, prominent = false }: { project:
     </button>
 
     {confirming && <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/45 p-4" role="presentation" onMouseDown={event => { if (event.currentTarget === event.target && !loading) setConfirming(false); }}>
-      <section role="dialog" aria-modal="true" aria-labelledby={`archive-title-${project.id}`} className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
+      <section role="dialog" aria-modal="true" aria-labelledby={`archive-title-${project.id}`} className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl">
         <div className="flex items-start justify-between gap-4"><span className={`grid size-11 shrink-0 place-items-center rounded-xl ${archived ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}>{archived ? <RotateCcw size={20} /> : <Archive size={20} />}</span><button type="button" aria-label="Close" disabled={loading} onClick={() => setConfirming(false)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X size={18} /></button></div>
         <h2 id={`archive-title-${project.id}`} className="mt-4 text-xl font-black">{archived ? "Restore this project?" : "Cancel this project?"}</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">{archived ? <>Members will see <strong>{project.name}</strong> again and can submit new expense claims.</> : <><strong>{project.name}</strong> will close to new claims. Existing expenses and budget history will remain available.</>}</p>
