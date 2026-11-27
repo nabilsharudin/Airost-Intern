@@ -18,6 +18,16 @@ export interface Project {
 }
 export interface Expense {
   id: string; project_id: string; user_id: string; amount: number; description: string; receipt_url: string | null;
-  status: ExpenseStatus; submitted_at: string; projects?: { name: string } | null; users?: { email: string } | null;
+  status: ExpenseStatus; submitted_at: string; projects?: { name: string } | null; users?: { email: string; full_name?: string | null } | null;
   signedReceiptUrl?: string | null;
+}
+export type ProjectActivityAction = "project_created" | "project_updated" | "project_archived" | "project_restored" | "expense_submitted" | "expense_approved" | "expense_rejected";
+export interface ProjectActivity {
+  id: string;
+  project_id: string;
+  actor_id: string | null;
+  action: ProjectActivityAction;
+  details: Record<string, string | number | boolean | null>;
+  created_at: string;
+  actor?: { email: string; full_name: string | null } | null;
 }

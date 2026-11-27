@@ -7,7 +7,7 @@ import { Alert } from "@/components/ui/alert";
 import { createClient } from "@/lib/supabase/supabaseClient";
 import type { Project } from "@/lib/types";
 
-export function ProjectArchiveControl({ project }: { project: Project }) {
+export function ProjectArchiveControl({ project, prominent = false }: { project: Project; prominent?: boolean }) {
   const router = useRouter();
   const archived = Boolean(project.archived_at);
   const [confirming, setConfirming] = useState(false);
@@ -36,7 +36,7 @@ export function ProjectArchiveControl({ project }: { project: Project }) {
   }
 
   return <>
-    <button type="button" onClick={() => { setError(""); setConfirming(true); }} className={`flex items-center gap-2 text-xs font-bold transition-colors ${archived ? "text-emerald-700 hover:text-emerald-900" : "text-slate-500 hover:text-red-700"}`}>
+    <button type="button" onClick={() => { setError(""); setConfirming(true); }} className={prominent ? `flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold transition-colors ${archived ? "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100" : "border-white/20 bg-white/10 text-white hover:bg-white/15"}` : `flex items-center gap-2 text-xs font-bold transition-colors ${archived ? "text-emerald-700 hover:text-emerald-900" : "text-slate-500 hover:text-red-700"}`}>
       {archived ? <RotateCcw size={14} /> : <Archive size={14} />}
       {archived ? "Restore project" : "Cancel project"}
     </button>
